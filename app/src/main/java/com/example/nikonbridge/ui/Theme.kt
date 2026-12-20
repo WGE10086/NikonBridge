@@ -26,7 +26,7 @@ private val LightColors = lightColorScheme(
     onPrimary = Color(0xFF1A1A1A),
     secondary = NikonYellow,
     background = Color(0xFFFAFAFA),
-    surface = Color.WHITE
+    surface = Color.White
 )
 
 @Composable

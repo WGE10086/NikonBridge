@@ -269,7 +269,7 @@ class PtpClient(private val friendlyName: String = "NikonBridge") : Closeable {
 
     fun getStorageIds(): IntArray = decodeU32Array(collect(Ptp.OP_GET_STORAGE_IDS, intArrayOf()), 0)
 
-    fun getObjectHandles(storageId: Int = 0xFFFFFFFF): IntArray =
+    fun getObjectHandles(storageId: Int = -1): IntArray =
         decodeU32Array(collect(Ptp.OP_GET_OBJECT_HANDLES, intArrayOf(storageId, Ptp.ALL_FORMATS, Ptp.ALL_HANDLES)), 0)
 
     fun getObject(handle: Int, thumb: Boolean = false, sink: OutputStream): Long {

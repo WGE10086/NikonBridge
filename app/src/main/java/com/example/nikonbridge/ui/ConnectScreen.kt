@@ -22,6 +22,7 @@ import androidx.core.content.ContextCompat
 import com.example.nikonbridge.R
 import com.example.nikonbridge.camera.CameraDevice
 import com.example.nikonbridge.camera.ConnectionSource
+import com.example.nikonbridge.camera.ConnectionState
 
 /** Connect screen: discover cameras or enter an IP manually. */
 @OptIn(ExperimentalMaterial3Api::class)

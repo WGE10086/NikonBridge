@@ -138,7 +138,7 @@ class CameraRepository(
         val c = client ?: return@withContext
         try {
             val handles = c.getObjectHandles()
-            val list = handles.mapNotNull { handle ->
+            val list = handles.asIterable().mapNotNull { handle ->
                 try {
                     val info = c.getObjectInfo(handle)
                     if (info.format == Ptp.FORMAT_ASSOCIATION) null
@@ -184,13 +184,13 @@ class CameraRepository(
             val relDir = settings.downloadDir.first()
             val chunk = chunkMb * 1024 * 1024
 
-            handles.forEach { handle ->
-                val photo = _photos.value.firstOrNull { it.handle == handle } ?: return@foreach
+            for (handle in handles) {
+                val photo = _photos.value.firstOrNull { it.handle == handle } ?: continue
                 if (photo.syncId in _syncedIds.value) {
                     _progress.value = _progress.value + (handle to TransferProgress(
                         handle, photo.name, photo.size, photo.size, TransferProgress.State.DONE
                     ))
-                    return@foreach
+                    continue
                 }
 
                 val part = partFile(photo.syncId)
@@ -243,9 +243,9 @@ class CameraRepository(
 
                     // Commit the completed .part file into MediaStore.
                     val uri = createMediaUri(photo, relDir)
-                    context.contentResolver.openOutputStream(uri, "w").use { dest ->
-                        part.inputStream().use { it.copyTo(dest) }
-                    }
+                    val dest = context.contentResolver.openOutputStream(uri, "w")
+                        ?: throw Exception("无法打开目标文件输出流")
+                    dest.use { part.inputStream().use { input -> input.copyTo(it) } }
                     if (part.exists()) part.delete()
                     settings.markSynced(photo.syncId)
                     setProgress(handle, photo, photo.size, TransferProgress.State.DONE)
@@ -318,9 +318,9 @@ class CameraRepository(
 
     private fun indexOfJpegStart(b: ByteArray): Int {
         for (i in 0 until b.size - 2) {
-            if ((b[i] and 0xFF.toByte()) == 0xFF.toByte() &&
-                (b[i + 1] and 0xFF.toByte()) == 0xD8.toByte() &&
-                (b[i + 2] and 0xFF.toByte()) == 0xFF.toByte()) return i
+            if ((b[i].toInt() and 0xFF) == 0xFF &&
+                (b[i + 1].toInt() and 0xFF) == 0xD8 &&
+                (b[i + 2].toInt() and 0xFF) == 0xFF) return i
         }
         return -1
     }

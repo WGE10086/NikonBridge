@@ -6,6 +6,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.launch
 
 /** Settings for local album read + sync behaviour. No account / AI / online options. */
 @OptIn(ExperimentalMaterial3Api::class)

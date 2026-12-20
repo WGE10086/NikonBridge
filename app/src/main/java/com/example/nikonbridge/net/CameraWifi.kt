@@ -37,7 +37,7 @@ class CameraWifi(private val context: Context) {
             .filter { isNikonSsid(it.SSID) }
             .map { Hotspot(it.SSID, it.level, it.BSSID) }
             .distinctBy { it.ssid }
-            .sortedByDescending { it.level }
+            .sortedByDescending { it.signal }
     }
 
     /**
@@ -112,7 +112,7 @@ class CameraWifi(private val context: Context) {
     data class Hotspot(val ssid: String, val signal: Int, val bssid: String?)
 
     companion object {
-        private val NIKON_SSID = Regex("^NIKON[_\\s].+", Regex.IGNORE_CASE)
+        private val NIKON_SSID = Regex("^NIKON[_\\s].+", RegexOption.IGNORE_CASE)
         fun isNikonSsid(ssid: String): Boolean = NIKON_SSID.matches(ssid.trim('"'))
     }
 }

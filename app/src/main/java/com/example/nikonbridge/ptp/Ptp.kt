@@ -1,5 +1,7 @@
 package com.example.nikonbridge.ptp
 
+import java.io.IOException
+
 /**
  * PTP / PTP-IP wire constants.
  *
@@ -22,6 +24,8 @@ object Ptp {
     const val PKT_START_DATA = 9
     const val PKT_DATA = 10
     const val PKT_END_DATA = 12
+    const val PKT_PROBE_REQUEST = 16
+    const val PKT_PROBE_RESPONSE = 17
     const val HEADER_SIZE = 8
 
     // ---- Standard PTP operations ---------------------------------------------
