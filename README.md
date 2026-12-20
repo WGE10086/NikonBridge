@@ -51,12 +51,20 @@ app/src/main/java/com/example/nikonbridge/
 └── MainActivity.kt  NikonBridgeApp.kt
 ```
 
-## 4. 构建
+## 4. 构建与下载
 
-需要 **JDK 17 + Android SDK 35 + Android Studio**（本机当前未安装，见未验证项）。
+### 仓库与在线自动编译
+
+- 仓库：<https://github.com/WGE10086/NikonBridge>
+- **CI 自动编译**：每次 push 到 `main` 由 GitHub Actions（`.github/workflows/build.yml`）自动配置 JDK 17 + Android SDK 35，编译 Debug APK、运行单元测试，并把 APK 发布到 Release。
+- **直接下载 APK**（最新成功构建）：<https://github.com/WGE10086/NikonBridge/releases/latest/download/app-debug.apk>
+- 编译记录：<https://github.com/WGE10086/NikonBridge/actions>
+
+### 本地构建
+
+需要 **JDK 17 + Android SDK 35 + Android Studio**：
 
 ```bash
-# 用 Android Studio 打开项目根目录，同步 Gradle 后直接运行，或：
 ./gradlew :app:assembleDebug
 ./gradlew :app:testDebugUnitTest
 ```
@@ -78,9 +86,10 @@ app/src/main/java/com/example/nikonbridge/
 
 ## 6. 已验证 / 未验证
 
-- **已验证**：PTP/IP 线格式的 Python 模拟器回环测试（握手、操作请求、数据相位、响应、DeviceInfo 解析、分块传输）——`docs/ptpip_simulator.py` 全部通过。
-- **未验证**（受本机环境限制）：
-  - 本机无 JDK / Android SDK / Gradle，Kotlin 代码**未做真实编译**；
+- **已验证**：
+  - **CI 真实编译通过**：GitHub Actions 在云端完成了 JDK 17 + SDK 35 环境搭建、`assembleDebug` 编译 APK、`testDebugUnitTest` 单元测试，全部成功（见 Actions 记录）；此前本地无法编译的 Kotlin 语法/类型问题已全部修复。
+  - PTP/IP 线格式的 Python 模拟器回环测试（握手、操作请求、数据相位、响应、DeviceInfo 解析、分块传输）——`docs/ptpip_simulator.py` 全部通过。
+- **未验证**（受测试条件限制）：
   - 无真实尼康相机，厂商指令（配对、快门、实时取景）**未在真机验证**；
   - 不同机型固件对厂商操作码支持存在差异，需按机型适配。
 - 具体机型支持参考（公开资料）：Z9/Z8/Z7II/Z6III/Z6II/Z6/Z5II/Z50II/Z30/Zf/ZR/D6/D780 支持取景；Z5/Z50/Zfc 不支持取景。
