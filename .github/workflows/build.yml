@@ -7,6 +7,9 @@ on:
     branches: [ main, master ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -57,3 +60,17 @@ jobs:
           name: unit-test-reports
           path: app/build/reports/tests/testDebugUnitTest/
           if-no-files-found: ignore
+
+      - name: Publish APK to Release (continuous)
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: NikonBridge Latest (CI)
+          body: |
+            Automatically built from commit ${{ github.sha }} on ${{ github.ref_name }}.
+            Debug APK for testing. See Actions artifact for the unit-test report.
+          files: app/build/outputs/apk/debug/app-debug.apk
+          fail_on_assets_missing: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
