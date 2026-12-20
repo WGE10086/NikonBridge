@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NikonBridge</string>
+    <string name="connect_title">连接相机</string>
+    <string name="connect_hint">确保相机已开启 Wi-Fi。可自动发现，或手动输入相机的 IP 地址（热点模式下通常为 192.168.0.1）。</string>
+    <string name="connect_action">连接</string>
+    <string name="browse_title">照片</string>
+    <string name="nav_connect">连接</string>
+    <string name="nav_browse">照片</string>
+    <string name="nav_remote">遥控</string>
+    <string name="nav_settings">设置</string>
+    <string name="download">导入</string>
+</resources>

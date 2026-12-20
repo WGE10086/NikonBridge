@@ -1,0 +1,42 @@
+# Gradle
+.gradle/
+build/
+**/build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# IntelliJ / Android Studio
+.idea/
+*.iml
+*.ipr
+*.iws
+local.properties
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Android artifacts
+*.apk
+*.ap_
+*.aab
+*.dex
+*.class
+*.so
+app/release/
+
+# Keystore / signing (never commit)
+*.jks
+*.keystore
+keystore.properties
+signing.properties
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# Logs
+*.log
+
+# Local temp / analysis (not part of the app)
+apk_analysis/

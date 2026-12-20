@@ -1,0 +1,20 @@
+# CNB (cnb.cool) CI configuration — alternative to GitHub Actions.
+# Push-triggered: builds the debug APK and archives it as an artifact.
+$:
+  push:
+    - runner:
+        cpus: 4
+      docker:
+        image: cnbcool/android:latest
+      stages:
+        - name: grant permission
+          script: chmod +x gradlew
+        - name: build debug APK
+          script: ./gradlew --no-daemon assembleDebug
+        - name: run unit tests
+          script: ./gradlew --no-daemon testDebugUnitTest
+        - name: archive APK
+          image: cnbcool/actions:latest
+          script: |
+            cp app/build/outputs/apk/debug/app-debug.apk NikonBridge-debug.apk
+            echo "APK built: $(ls -lh NikonBridge-debug.apk)"
