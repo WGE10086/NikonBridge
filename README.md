@@ -16,9 +16,10 @@
 | ✅ 遥控拍摄 | 保留 | 本地 PTP 快门、实时取景、参数读取（不涉及网络服务） |
 | ❌ 账号登录 | **无** | 无登录页、无账号体系、无第三方登录 |
 | ❌ AI 服务 | **无** | 无 AI 修图、无多模态 API、无云端处理 |
-| ❌ 在线业务 | **无** | 无在线更新、无云端存储、无数据上传；照片只留在手机本地 |
+| ✅ 在线更新 | 保留（本次新增） | 仅检查 GitHub Release 并下载**本应用自身**的新 APK；无云端照片业务 |
+| ❌ 在线业务 | **无** | 无云端存储、无数据上传；照片只留在手机本地，不上传任何服务器 |
 
-> 说明：`AndroidManifest.xml` 中的 `INTERNET` 权限**仅用于本机 TCP socket 连接相机**（PTP/IP 走 Wi-Fi 局域网，端口 15740），App 不会访问任何外部服务器。
+> 说明：`INTERNET` 权限用于两处——① 本机 TCP socket 连接相机（PTP/IP 走 Wi-Fi 局域网，端口 15740）；② 在线更新时访问 GitHub Releases API 下载新 APK。App 不会上传任何照片或个人数据。
 
 ## 1. 功能
 
@@ -30,6 +31,7 @@
 | 遥控 | 通过 PTP 厂商指令释放快门，读取事件队列获取新照片句柄 |
 | 实时取景 | 轮询 `0x9428`（Z 系）/ `0x9203`（旧机型）取帧 |
 | 参数 | 读取 ISO / 光圈 / 快门 / 白平衡等设备属性 |
+| 在线更新 | 设置页「检查更新」→ 比对 GitHub Release versionCode → 下载并安装新 APK（需允许安装未知来源应用） |
 
 ## 2. 技术栈
 
@@ -59,6 +61,7 @@ app/src/main/java/com/example/nikonbridge/
 - **CI 自动编译**：每次 push 到 `main` 由 GitHub Actions（`.github/workflows/build.yml`）自动配置 JDK 17 + Android SDK 35，编译 Debug APK、运行单元测试，并把 APK 发布到 Release。
 - **直接下载 APK**（最新成功构建）：<https://github.com/WGE10086/NikonBridge/releases/latest/download/app-debug.apk>
 - 编译记录：<https://github.com/WGE10086/NikonBridge/actions>
+- **版本规则**：每次 CI 构建号 `N` 作为 `versionCode`，Release tag 为 `vN`。App 内「设置 → 检查更新」会比对本地 versionCode 与最新 Release，发现更新后可下载安装（首次需允许「安装未知来源应用」）。
 
 ### 本地构建
 
