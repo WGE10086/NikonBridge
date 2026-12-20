@@ -111,7 +111,7 @@ class CameraRepository(
                 c.enterAppMode()
                 client = c
                 settings.saveCamera(ip, name)
-                val device = CameraDevice(ip, name, ip, ConnectionSource.MANUAL, c.deviceInfo?.model, true)
+                val device = CameraDevice(ip, name, ip, ConnectionSource.MANUAL, c.cachedDeviceInfo?.model, true)
                 _state.value = ConnectionState.Connected(device)
                 refreshPhotos()
                 if (settings.autoImport.first()) {

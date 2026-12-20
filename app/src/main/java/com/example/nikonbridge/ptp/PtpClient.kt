@@ -37,7 +37,7 @@ class PtpClient(private val friendlyName: String = "NikonBridge") : Closeable {
 
     @Volatile var connected: Boolean = false
         private set
-    var deviceInfo: DeviceInfo? = null
+    var cachedDeviceInfo: DeviceInfo? = null
         private set
 
     /** Callback for events pushed by the camera on the event channel. */
@@ -110,7 +110,7 @@ class PtpClient(private val friendlyName: String = "NikonBridge") : Closeable {
         try {
             sessionId = 1
             execute(Ptp.OP_OPEN_SESSION, intArrayOf(sessionId))
-            deviceInfo = getDeviceInfo()
+            cachedDeviceInfo = getDeviceInfo()
         } catch (e: Throwable) {
             connected = false
             closeQuietly()
@@ -264,7 +264,7 @@ class PtpClient(private val friendlyName: String = "NikonBridge") : Closeable {
         val version = c.string()
         val serial = c.string()
         return DeviceInfo(standard, vendorExt, model, manufacturer, serial,
-            ops.toSet(), emptySet(), emptySet()).also { deviceInfo = it }
+            ops.toSet(), emptySet(), emptySet()).also { cachedDeviceInfo = it }
     }
 
     fun getStorageIds(): IntArray = decodeU32Array(collect(Ptp.OP_GET_STORAGE_IDS, intArrayOf()), 0)
@@ -354,7 +354,7 @@ class PtpClient(private val friendlyName: String = "NikonBridge") : Closeable {
     }
 
     fun enterAppMode() {
-        if (deviceInfo?.supports(Ptp.OP_NIKON_CHANGE_APPLICATION_MODE) == true) {
+        if (cachedDeviceInfo?.supports(Ptp.OP_NIKON_CHANGE_APPLICATION_MODE) == true) {
             runCatching { execute(Ptp.OP_NIKON_CHANGE_APPLICATION_MODE, intArrayOf(1)) }
             runCatching { execute(Ptp.OP_NIKON_CHANGE_CAMERA_MODE, intArrayOf(1)) }
         }
